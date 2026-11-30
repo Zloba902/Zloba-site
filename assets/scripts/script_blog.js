@@ -46,13 +46,14 @@ let postsArray = [
 ["posts/2026-10-10-autumn.html"],
 ["posts/2026-10-03-valheim.html"],
 ["posts/2026-10-01-lassitude.html"],
-["posts/2026-09-25-liminal-dream.html"],
+
 ["posts/2026-09-23-Towers.html"] 
 ];
 
 let dreamsArray = [
-  ["posts/9999-99-99-Dream?.html"],
-  ["posts/2026-10-26-Dream.html"]
+  ["posts/9999-99-99-Dream-1.html"],
+  ["posts/2026-10-26-Dream.html"],
+  ["posts/2026-09-25-liminal-dream.html"]
 ]
 
 
