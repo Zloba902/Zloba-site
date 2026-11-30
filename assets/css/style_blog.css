@@ -74,6 +74,43 @@ body {
 
 }
 
+/* основной контент */
+
+.header {
+  margin: 2rem 0rem 2rem 0rem;
+}
+
+.switсh {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  margin: 2rem 0rem;
+}
+
+.switсh button {
+  background: none;
+  border: 0px solid #2a2a30;
+  color: #f2f6ff;
+  font-family: 'pixel';
+  font-size: 20px;
+  cursor: pointer;
+  width: 200px;
+  padding: 10px 30px;
+}
+
+.switсh button.active {
+  background-color: #aa00f9;
+}
+
+.switсh button.active::before {
+  content: "► ";
+}
+
+.switсh button.active::after {
+  content: " ◄";
+}
+
+
 
 
 hr {
@@ -85,7 +122,7 @@ img {
   display: block;
   position: relative;
 
-  
+
   margin: 10px;
 }
 
@@ -138,10 +175,17 @@ a {
   height: 100;
 }
 
-li:hover {
+
+
+.postlist li:hover {
   background-color: #aa00f9;
   box-shadow: 0 0 0.5em #aa00f9;
   color: #000;
+}
+
+.postlist li:hover::before {
+  content: ">";
+  color: #f2f6ff;
 }
 
 h1,
@@ -150,6 +194,10 @@ h3,
 h4,
 h5 {
   color: #ae2dff;
+  text-shadow: 0 0 8px rgba(207, 113, 207, 0.637);
+    margin: 0px;
+  padding: 0px;
+  max-width: 720px;
 }
 
 h1 {
@@ -163,9 +211,7 @@ h1 {
   width: fit-content;
 }
 
-.post li {}
 
-/*#CONTAINER is the rectangle that contains everything but the background!*/
 #container {
   display: grid;
   place-items: center;
@@ -183,7 +229,7 @@ h1 {
   background: #000;
   max-width: 720px;
   line-height: 1.4;
-  padding: 10px;
+  margin: 10px;
   border-top: 1px solid #af18e1;
 }
 
@@ -192,7 +238,6 @@ h1 {
 }
 
 #container h1 {
-
   &::before {
     content: ">";
     opacity: 0.5;
@@ -203,6 +248,20 @@ h1 {
     animation: blink 1s steps(1) infinite;
   }
 }
+
+#container li {
+  color: #cccccc;
+  background: #000;
+  max-width: 720px;
+  padding: 1px 0px;
+}
+
+#container ul {
+  padding: 0;
+  list-style-type: ">";
+  padding: 10px 10px;
+}
+
 
 @keyframes blink {
   50% {
@@ -223,29 +282,22 @@ h5 {
 }
 
 /*POST LIST STYLE*/
-#postlistdiv ul {
+.postlist ul {
   font-size: 1.2em;
   padding: 0;
   list-style-type: none;
 }
 
-
-#recentpostlistdiv ul {
-  font-size: 1.2em;
-  padding: 0;
-  list-style-type: none;
-
-}
 
 .moreposts {
   font-size: 0.8em;
   margin-top: 0.2em;
 }
 
-/*NEXT AND PREVIOUS LINKS STYLE*/
 #nextprev {
   text-align: center;
   margin-top: 1.4em;
+  margin-bottom: 1.4em;
 }
 
 /*DISQUS STYLE*/
@@ -253,12 +305,14 @@ h5 {
   margin-top: 1.6em;
 }
 
-/*FOOTER STYLE*/
-#footer {
-  font-size: 0.8em;
-  padding: 0 5% 10px 5%;
-}
-
 .comment {
   color: blueviolet
+}
+
+.page {
+  display: none;
+}
+
+.page.visible {
+  display: block;
 }

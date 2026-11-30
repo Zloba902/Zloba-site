@@ -37,11 +37,11 @@ let postsArray = [
 //["posts/2026-19-11-First-Post.html" ], 
 
 
-
+["posts/2026-11-29-Break-for-games.html"],
 ["posts/2026-11-19-Sudden-Appearance.html"],
 ["posts/2026-11-09-Happy-birthday.html"],
 ["posts/2026-11-04-a-cry-from-the-soul.html"],
-["posts/2026-10-26-Dream.html"],
+
 ["posts/2026-10-16-something.html"],
 ["posts/2026-10-10-autumn.html"],
 ["posts/2026-10-03-valheim.html"],
@@ -49,6 +49,12 @@ let postsArray = [
 ["posts/2026-09-25-liminal-dream.html"],
 ["posts/2026-09-23-Towers.html"] 
 ];
+
+let dreamsArray = [
+  ["posts/9999-99-99-Dream?.html"],
+  ["posts/2026-10-26-Dream.html"]
+]
+
 
 //XXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 
@@ -61,7 +67,6 @@ let postsArray = [
 //XXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 
 //==[ 3. GENERATING THE HTML SECTIONS TO BE INSERTED ]==
-
 let url = window.location.pathname;
 
 const postDateFormat = /\d{4}\-\d{2}\-\d{2}\-/;
@@ -71,17 +76,19 @@ if ( url.includes("posts/") ) {
   relativePath = "..";
 }
 
-//Generate the Footer HTML, which uses the variables defined in the BASIC INFO section above to list info about the site.
-//Note: feel free to remove the references to Zonelets and Neocities! Just be careful not to delete any necessary HTML closing tags or other syntax.
-let footerHTML = "<hr><p>" + blogName + " is written by <a href='" + authorLink + "'>" + authorName + "</a>, built with <a href='https://zonelets.net/'>Zonelets</a>, and hosted by <a href='https://neocities.org/'>Neocities!</a></p>";
-
 //To do the following stuff, we want to know where we are in the posts array (if we're currently on a post page).
 let currentIndex = -1;
 let currentFilename = url.substring(url.lastIndexOf('posts/'));
-//Depending on the web server settings (Or something?), the browser url may or may not have ".html" at the end. If not, we must add it back in to match the posts array. (12-19-2022 fix)
 if ( ! currentFilename.endsWith(".html") ) {
     currentFilename += ".html";
 }
+
+generHtml(postsArray, "recentpostlistdiv");
+generHtml(dreamsArray, "dreaslist");
+
+function generHtml(postsArray, place) {
+
+
 let i;
 for (i = 0; i < postsArray.length; i++) {
   if ( postsArray[i][0] === currentFilename ) {
@@ -89,15 +96,11 @@ for (i = 0; i < postsArray.length; i++) {
   }
 }
 
-//Convert the post url to readable post name. E.g. changes "2020-10-10-My-First-Post.html" to "My First Post"
-//Or pass along the "special characters" version of the title if one exists
+
 function formatPostTitle(i) {
-  // Check if there is an alternate post title
   if ( postsArray[i].length > 1 ) {
-    //Remember how we had to use encodeURI for special characters up above? Now we use decodeURI to get them back.
     return decodeURI(postsArray[i][1]);
   } else { 
-  //If there is no alternate post title, check if the post uses the date format or not, and return the proper title
 	if (  postDateFormat.test ( postsArray[i][0].slice( 6,17 ) ) ) {
 	  return postsArray[i][0].slice(17,-5).replace(/-/g," ");
     } else {
@@ -106,7 +109,6 @@ function formatPostTitle(i) {
   }
 }
 
-//Get the current post title and date (if we are on a post page)
 let currentPostTitle = "";
 let niceDate = "";
 if ( currentIndex > -1 ) {
@@ -151,14 +153,14 @@ function formatPostLink(i) {
   }
 }
 
+
 let postListHTML = "<ul>";
 for ( let i = 0; i < postsArray.length; i++ ) {
   postListHTML += formatPostLink(i);
 }
 postListHTML += "</ul>";
 
-//Generate the Recent Post List HTML, which can be shown on the home page (or wherever you want!)
-let recentPostsCutoff = 10; //Hey YOU! Change this number to set how many recent posts to show before cutting it off with a "more posts" link.
+let recentPostsCutoff = 15; 
 let recentPostListHTML = "<h2>Recent Posts:</h2><ul>";
 let numberOfRecentPosts = Math.min( recentPostsCutoff, postsArray.length );
 for ( let i = 0; i < numberOfRecentPosts; i++ ) {
@@ -210,8 +212,8 @@ if (document.getElementById("nextprev")) {
 if (document.getElementById("postlistdiv")) {
   document.getElementById("postlistdiv").innerHTML = postListHTML;
 }
-if (document.getElementById("recentpostlistdiv")) {
-  document.getElementById("recentpostlistdiv").innerHTML = recentPostListHTML;
+if (document.getElementById(place)) {
+  document.getElementById(place).innerHTML = recentPostListHTML;
 }
 if (document.getElementById("header")) {
   document.getElementById("header").innerHTML = headerHTML;
@@ -233,4 +235,6 @@ if (document.getElementById("footer")) {
 //The <title> tag content is what shows up on browser tabs
 if (document.title === "Blog Post") {
   document.title = currentPostTitle;
+}
+
 }

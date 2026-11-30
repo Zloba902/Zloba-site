@@ -45,18 +45,43 @@ body {
   z-index: 1;
 }
 
-#neco1 {
+#neco1,
+#neco2,
+#neco3,
+#nec,
+#nec1
+
+ {
   position: absolute;
-  left: 80%;
-  top: 145px;
   z-index: 1;
 }
 
+#neco1 {
+  left: 74.5%;
+  top: 134px;
+}
+
 #neco2 {
-  position: absolute;
   left: 85%;
-  top: 155px;
-  z-index: 1;
+  top: 134px;
+  transform: rotateY(180deg);
+}
+
+#neco3 {
+  left: 80%;
+  top: 134px;
+}
+
+#nec {
+  left: 74%;
+  top: 146px;
+  z-index: 0;
+}
+
+#nec1 {
+  left: 82%;
+  top: 148px;
+  z-index: 0;
 }
 
 
@@ -125,14 +150,6 @@ body {
   /* 3 колонки */
   grid-template-rows: auto auto auto;
   /* 2 строки */
-  border: 1px solid;
-  border-image: linear-gradient(135deg,
-      #485b38 0%,
-      #f7d9d9 20%,
-      #222 50%,
-      #939393 75%,
-      #b7b8b8 100%) 1;
-  padding: 10px;
 }
 
 

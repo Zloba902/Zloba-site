@@ -10,3 +10,13 @@
     transform: scale(1.05) rotate(-10deg);
 }
 
+ul {
+  list-style: url("/assets/image/star.gif");
+  margin: 0px 0px 10px 0px;
+
+}
+
+a {
+   text-decoration: none;
+   color: #b103f6;
+}
