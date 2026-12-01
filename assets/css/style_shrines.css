@@ -18,6 +18,10 @@ body.neco-arc {
 	background-image: none
 }
 
+#fish-label{
+	color: blue;
+
+}
 
 h1 {
 	text-align: center;
@@ -121,9 +125,6 @@ li::before {
 li:hover {
 	transform: scale(1.02); 
 }
-
-
-
 
 .snowflake {
 	position: fixed;

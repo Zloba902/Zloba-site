@@ -7,7 +7,42 @@ body {
  
 }
 
+#guest-book{
+  font-size: 8px;
+  margin:  10px 0px;
+  border-top: 1px #cd06ff solid;
+}
 
+#button-site{
+  font-size: 8px;
+   margin:  10px 0px;
+  border-top: 1px #cd06ff solid;
+}
+#button-site img{
+  border: 1px #cd06ff solid;
+}
+
+
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("/assets/image/purplerosesblkbg.gif") repeat;
+  filter: grayscale(0) brightness(0.15);
+  opacity: 1;
+  pointer-events: none;
+  z-index: -1;
+}
+
+body::after {              
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.65) 100%);
+  pointer-events: none;
+  z-index: -1;
+}
 
 #wrapper-box {
   display: flex;
@@ -55,13 +90,8 @@ body {
 
 iframe {
   width: 100%;
-  border: 1px solid;
-  border-image: linear-gradient(135deg,
-      #555 0%,
-      #fff 25%,
-      #222 50%,
-      #fff 75%,
-      #555 100%) 1;
+  border: 2px #b110f7a8 solid;
+
 }
 
 ::-webkit-scrollbar {
@@ -73,13 +103,7 @@ iframe {
   display: flex;
   flex-direction: column;
   border: 1px solid;
-  border-image: linear-gradient(135deg,
-      #555 0%,
-      #fff 25%,
-      #222 50%,
-      #fff 75%,
-      #555 100%) 1;
-  /* Металлический кант */
+  border: 2px #b110f7a8 solid;
 }
 
 
@@ -104,7 +128,6 @@ iframe {
 }
 
 #app {
-
   position: absolute;
   top: 0;
   left: 0;
@@ -118,15 +141,12 @@ iframe {
   position: relative;
   text-align: center;
   width: 17%;
-  border: 1px solid;
-  border-image: linear-gradient(135deg,
-      #555 0%,
-      #fff 25%,
-      #222 50%,
-      #fff 75%,
-      #555 100%) 1;
-  /* Металлический кант */
+  border: 2px #b110f7a8 solid;
+  max-height: 700px;
   overflow: hidden;
+  overflow-y: auto;  
+
+
    @media  (max-width: 900px)
  {
   flex-direction: column;
@@ -166,12 +186,8 @@ nav a {
   border-bottom: 4px;
   backdrop-filter: blur(10px);
 
-  border-top: 1px solid rgba(255, 255, 255, 0.3);
-  border-left: 1px solid rgba(255, 255, 255, 0.3);
-  border-right: 1px solid rgba(248, 248, 248, 0.070);
-  border-bottom: 1px solid rgba(80, 80, 80, 0.070);
   background: rgba(0, 0, 0, 0.087);
-  animation: mouse-out 0.5s ease;
+  animation: mouse-out 0.1s steps(1);
 }
 
 .nav-icon {
@@ -183,6 +199,14 @@ nav a {
   margin-left: 5px;
 }
 
+#blog-link{
+  font-family: 'pixel';
+  font-size: 22px;
+  background-color: rgba(144, 0, 255, 0.205);
+}
+
+
+
 .line-icon {
   width: 25px;
   height: 25px;
@@ -190,7 +214,7 @@ nav a {
 }
 
 .nav-button:hover {
-  animation: mouse-in 0.5s ease forwards;
+  animation: mouse-in 0.5s steps(1) forwards;
 
 }
 
@@ -200,13 +224,12 @@ nav a {
 }
 
 @keyframes mouse-in {
-  from {
-    background-color: rgba(141, 11, 255, 0.396);
+  50% {
+
 
   }
 
   to {
-    background-color: rgba(208, 0, 255, 0.2);
     backdrop-filter: blur(10px);
     padding-left: 10px;
   }
@@ -214,11 +237,9 @@ nav a {
 }
 
 @keyframes mouse-out {
-  0% {
-    padding-left: 25px;
-  }
+ 
 
-  100% {}
+  50% {}
 }
 
 a {
@@ -272,4 +293,5 @@ input[type="file"]:active {
   outline: none;
   border: none;
 }
+
 
