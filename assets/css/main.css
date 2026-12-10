@@ -49,7 +49,8 @@ body {
 #neco2,
 #neco3,
 #nec,
-#nec1
+#nec1,
+#nec2
 
  {
   position: absolute;
@@ -84,6 +85,11 @@ body {
   z-index: 0;
 }
 
+#nec2 {
+  left: 82.7%;
+  top: 130px;
+  z-index: 0;
+}
 
 /*Общие*/
 

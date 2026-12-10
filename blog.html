@@ -18,6 +18,10 @@
     <p class="preload-text">Загрузка</p>
   </div>
 
+    <div class="back-line"> </div>
+    <div class="back-line1"> </div>
+    
+
   <div id="content">
     <div class="header">
     <h1>Zloba//blog</h1>
@@ -123,7 +127,7 @@
           'Загрузка? серьезно??',
           'Загрузка пространства'
         ],
-        delay = [500, 1000, 1200, 1500, 2000];
+        delay = [200, 300, 700, 800, 1000];
 
       phrases.forEach(function (phrase, i) {
         const time = delay[i];
@@ -134,7 +138,7 @@
 
       setTimeout(function () {
         preloader.classList.add('hiden')
-      }, 4000)
+      }, 1100)
 
 
 

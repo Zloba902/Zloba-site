@@ -197,6 +197,46 @@ const webamp = new Webamp({
             url: "https://file.garden/atWE_KEZunvJtot9/Itai%20The%20Maid%20-%20Promissa%20Terra%20%5B1152999973%5D.mp3",
             duration:350,
         },
+        {
+            metaData: {
+                artist: "Alex Crish",
+                title: "Organium",
+            },
+            url: "https://file.garden/atWE_KEZunvJtot9/Alex%20Crish%20-%20Ordinarium.mp3",
+            duration:2,
+        },
+        {
+            metaData: {
+                artist: "Alex Crish",
+                title: "Overseers",
+            },
+            url: "https://file.garden/atWE_KEZunvJtot9/Alex%20Crish%20-%20Overseers%20%5BCrazy%20Stories%20OST%5D.mp3",
+            duration:2,
+        },
+               {
+            metaData: {
+                artist: "Alex Crish",
+                title: "Arrythmia",
+            },
+            url: "https://file.garden/atWE_KEZunvJtot9/Crazy%20Stories%20OST%20-%20Arrythmia.mp3",
+            duration:2,
+        },
+        {
+            metaData: {
+                artist: "G11",
+                title: "her smile",
+            },
+            url: "https://file.garden/atWE_KEZunvJtot9/her%20smile.%20(cheytac%20ver.).mp3",
+            duration:2,
+        },
+           {
+            metaData: {
+                artist: "С418",
+                title: "Ki",
+            },
+            url: "https://file.garden/atWE_KEZunvJtot9/C418%20-%20Ki%20(Minecraft%20Volume%20Beta).mp3",
+            duration:2,
+        },
     ]
 });
 

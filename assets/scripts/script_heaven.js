@@ -12,12 +12,13 @@
         function create_spak(){
             const spark = {
                 x: Math.random() * canvas.width, // Начальная координата по всей ширине
-                y: canvas.height, // Начальная координата внизу   
-                radius: ((Math.random() + 0.30) * 10),          // Начальный размер (радиус круга)
+                y: -10, // Начальная координата внизу  
+                
+                radius: ((Math.random() + 0.30) * 8),          // Начальный размер (радиус круга)
                 speedX: (Math.random() - 0.5) * 1, // Скорость по X (от -2 до +2)
-                speedY: -((Math.random() + 0.50) * 4)  // Скорость по Y (от -2 до +2)
+                speedY: ((Math.random() + 0.50) * 1.23)  // Скорость по Y (от -2 до +2)
             };
-            
+        
             // Добавляем созданную искру в наш список
             sparks.push(spark);
         };
@@ -31,15 +32,15 @@
             for (let i = 0; i < sparks.length; i++) {
                 const s = sparks[i];
 
-                s.speedY += 0.2 * 0.05; 
+                
 
                 s.x += s.speedX * gravity;
                 s.y += s.speedY;
 
-                s.radius -= 0.1;
+                //s.radius -= 0.1;
 
 
-                if (s.radius <= 0) {
+                if (s.y > canvas.height) {
                     sparks.splice(i, 1);
                     i--; 
                     continue; 
@@ -48,7 +49,7 @@
                 ctx.beginPath();
                 //ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
                 ctx.fillRect(s.x, s.y,  s.radius, s.radius); 
-                ctx.fillStyle = `rgba(247, 128, 250, ${s.radius / 10})`;
+                ctx.fillStyle = `rgba(225, 225, 225, ${s.radius / 10})`;
                 ctx.fill();
             }
             requestAnimationFrame(animate);

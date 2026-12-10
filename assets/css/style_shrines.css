@@ -4,24 +4,86 @@ body {
 }
 
 .box {
-	background-color: rgb(255, 255, 255, 0);
+	background-color: rgba(106, 56, 124, 0);
+
 	text-align: center;
 	border: none;
 	padding: 15px;
+
+}
+
+#fish-label {
+	color: blue;
+
 }
 
 
 /* NECO ARC */
 
 body.neco-arc {
-	background-color: black;
-	background-image: none
+	background-color: #1A0E14;
+	background-image: linear-gradient(rgba(27, 32, 0, 0.767) 30%, rgba(42, 0, 52, 0.786)), url(/assets/image/shrines/neco_arc/cover-neco2.png);
+	line-height: 2;
+
+	.main-box {
+		max-width: 720px;
+		margin: 0 auto;
+	}
+
+	p {
+		font-size: 10px;
+	}
+
+
 }
 
-#fish-label{
-	color: blue;
 
+.image-icon {
+	margin: 20px auto;
+	padding: 10px 40px;
 }
+
+#icon {
+	filter: drop-shadow(0 0 24px rgba(250, 237, 122, 0.85));
+}
+
+
+.note {
+	position: relative;
+	padding: 20px 30px;
+	margin: 30px;
+	color: #00040c;
+	font: 15px/1.75 ;
+	background-color: #fff3b8;
+	background-size: 18px 18px;
+	pointer-events: none;    
+}
+
+.photo {
+	position: absolute;
+	top: -90px;
+	left: -160px;
+	transform: rotate(-5deg);
+	filter: drop-shadow(0 0 24px rgba(250, 237, 122, 0.85));
+}
+
+#photo1 {
+	top: 30px;
+	left: 630px;
+	transform: rotate(10deg);
+	border: 20px  solid #fbf2c5;
+	border-width: 40px 20px;
+}
+
+#photo2 {
+	top: -60px;
+	left: -180px;
+	transform: rotate(-5deg);
+	border: 20px  solid #f9f2cf;
+	border-width: 40px 20px;
+}
+
+
 
 h1 {
 	text-align: center;
@@ -40,29 +102,33 @@ body.neco-arc .box {
 	gap: 20px;
 }
 
-.neco {
+.neco-room{
+	position: relative;
+	margin: 50px 0px;
+	background-color: #00040c;
+	background-image: url();
+}
+
+.neco-sprite{
 	position: absolute;
-	top: -60px;
-	animation: walk 10s linear infinite;
-}
-
-.photo {
-	padding: 10px;
-	animation: rotate 2.5s steps(2) infinite;
 
 }
 
-
-
-@keyframes rotate {
-	from {
-		transform: rotate(5deg);
-	}
-
-	to {
-		transform: rotate(-15deg);
-	}
+#land {
+	width: 720px;
 }
+
+#chaos-1{
+	top: 340px;
+	left: 20px;
+}
+
+#dom{
+	width: 80px;
+	top: 3101px;
+	left: 420px;
+}
+
 
 
 @keyframes walk {
@@ -77,20 +143,38 @@ body.neco-arc .box {
 	}
 }
 
+.necos {
+	position: relative;
+	height: 64px;
+	margin-bottom: 12px;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+.neco {
+	position: absolute;
+	left: -64px;
+	/* старт чуть левее сцены */
+	height: 48px;
+	/* подгони под реальную гифку */
+	width: auto;
+	animation: walk 10s linear infinite;
+}
+
 .neco:nth-of-type(1) {
-	top: -50px;
+	top: 0px;
 	-webkit-animation-delay: 0s, 0s;
 	animation-delay: 0.2s, 0s
 }
 
 .neco:nth-of-type(2) {
-	top: -45px;
+	top: 5px;
 	-webkit-animation-delay: 0s, 0s;
 	animation-delay: 0.3s, 0s
 }
 
 .neco:nth-of-type(3) {
-	top: -40px;
+	top: 10px;
 	-webkit-animation-delay: 0s, 0s;
 	animation-delay: 0.4s, 0s
 }
@@ -123,7 +207,7 @@ li::before {
 }
 
 li:hover {
-	transform: scale(1.02); 
+	transform: scale(1.02);
 }
 
 .snowflake {
@@ -264,3 +348,8 @@ li:hover {
 	-webkit-animation-delay: 4s, 2.5s;
 	animation-delay: 4s, 2.5s
 }
+
+/* fish */
+
+
+

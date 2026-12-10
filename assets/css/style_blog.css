@@ -16,6 +16,67 @@ body {
   --bg-color-end: #003;
 
 }
+.back-line{
+  position: fixed;
+  height: 2px;
+  background-color: #9107fb;
+  left: 0;
+  top: 0;
+  width: 100%;
+  opacity: 0.1;
+  animation: scan-line 7s  ease-in-out infinite;
+  z-index: 100;
+}
+
+
+@keyframes scan-line {
+  0% {
+    top: 0;
+  }
+
+  100% {
+     top: 100%;
+  }
+
+}
+
+.back-line1{
+  position: fixed;
+  width: 2px;
+  height: 100%;
+  background-color: #9107fb;
+  left: 0;
+  top: 0;
+  opacity: 0.04;
+  animation: scan-line1 11s  linear infinite;
+}
+
+@keyframes scan-line1 {
+  0% {
+    left: 0;
+  }
+
+  100% {
+     left: 100%;
+  }
+
+}
+
+
+#postDate{
+  margin: 0;
+}
+
+.back-line:nth-of-type(0) {
+  top: 10px;
+	-webkit-animation-delay: 2s, 0s;
+	animation-delay: 2s, 0s
+}
+.back-line:nth-of-type(1) {
+	-webkit-animation-delay: 0s, 0s;
+	animation-delay: 0s, 0s
+}
+
 
 .preloader {
   position: absolute;
@@ -127,9 +188,12 @@ img {
 }
 
 .image-post {
-  margin: 2.5rem 0;
+ width: fit-content;
+  margin: 0 auto;
   max-width: 760px;
 }
+
+
 
 
 
@@ -195,15 +259,19 @@ h4,
 h5 {
   color: #ae2dff;
   text-shadow: 0 0 8px rgba(207, 113, 207, 0.637);
-    margin: 0px;
+  margin: 0px;
+  margin-top: 30px;
   padding: 0px;
   max-width: 720px;
 }
 
 h1 {
   text-shadow: 0 0 8px rgba(207, 113, 207, 0.637);
-  margin: 0px;
   padding: 0px;
+}
+
+h2{
+  text-align: left;
 }
 
 .head-blog {
@@ -216,9 +284,7 @@ h1 {
   display: grid;
   place-items: center;
   min-height: 100vh;
-  align-items: center;
-
-  font-size: 22px;
+  font-size: 18px;
 
   background-color: #fff4df00;
   color: #fdfcfc;
@@ -230,7 +296,7 @@ h1 {
   max-width: 720px;
   line-height: 1.4;
   margin: 10px;
-  border-top: 1px solid #af18e1;
+  
 }
 
 #container h1 {
@@ -238,6 +304,20 @@ h1 {
 }
 
 #container h1 {
+  &::before {
+    content: ">";
+    opacity: 0.5;
+  }
+
+  &::after {
+    content: "_";
+    animation: blink 1s steps(1) infinite;
+  }
+}
+
+#container h2 {
+  border-bottom: 1px solid #af18e1;
+  
   &::before {
     content: ">";
     opacity: 0.5;
