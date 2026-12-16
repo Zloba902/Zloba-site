@@ -349,7 +349,39 @@ li:hover {
 	animation-delay: 4s, 2.5s
 }
 
-/* fish */
+/* FISH */
 
 
+body.fish {
+	background-color: #1A0E14;
+	line-height: 2;
 
+	.main-box {
+		max-width: 720px;
+		margin: 0 auto;
+	}
+
+	p {
+		font-size: 10px;
+	}
+
+	canvas {
+
+		position: fixed;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		z-index: 0;
+		display: block;
+	}
+	
+
+	
+
+
+}
+
+body.fish .main-box {
+  position: relative;
+  z-index: 1;
+}

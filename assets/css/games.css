@@ -17,20 +17,12 @@
   padding: 5px;
   width: 100%;
   align-items: center;
-  border: 1px solid;
-  border-image: linear-gradient(135deg,
-      #555 0%,
-      #fff 25%,
-      #222 50%,
-      #fff 75%,
-      #555 100%) 1;
-  position: relative;
 }
 
 .tier-row {
   display: flex;
-  min-height: 80px;
-  background: #5a4b4b;
+  min-height: 100px;
+  background: #080e466c;
   padding-left: 10px;
 }
 

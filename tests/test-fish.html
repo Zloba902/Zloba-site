@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Тест 3D-рыбы</title>
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+    <style>
+        :root {
+            color-scheme: dark;
+            font-family: system-ui, sans-serif;
+            background: #071b34;
+            color: #e7f5ff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            padding: 32px 16px;
+            background:
+                radial-gradient(ellipse at 50% 35%, rgba(52, 137, 190, 0.4), transparent 55%),
+                linear-gradient(#0b2949, #061326);
+        }
+
+        main {
+            width: min(900px, 100%);
+            margin: 0 auto;
+        }
+
+        h1, p {
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 8px;
+        }
+
+        .hint {
+            color: #b7d7e9;
+        }
+
+        model-viewer {
+            display: block;
+            width: 100%;
+            height: min(65vh, 560px);
+            min-height: 320px;
+            overflow: hidden;
+            border: 1px solid rgba(187, 228, 255, 0.3);
+            border-radius: 16px;
+            background: radial-gradient(ellipse at center, #4385ad, #102d52 75%);
+            --poster-color: transparent;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            margin-top: 16px;
+        }
+
+        button {
+            padding: 10px 16px;
+            border: 1px solid #8fc9e8;
+            border-radius: 8px;
+            background: #123d60;
+            color: inherit;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1b5279;
+        }
+
+        #status {
+            min-height: 1.5em;
+            color: #b7d7e9;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Тестовый аквариум</h1>
+        <p class="hint">Поворачивай модель мышью или пальцем, приближай колёсиком.</p>
+
+        <model-viewer
+            id="fish-model"
+            src="/tests/whale_shark_export.glb"
+            alt="Низкополигональная модель китовой акулы"
+            camera-controls
+            auto-rotate
+            auto-rotate-delay="0"
+            rotation-per-second="18deg"
+            environment-image="neutral"
+            exposure="1.1"
+            shadow-intensity="0.8"
+            loading="eager">
+        </model-viewer>
+
+        <div class="controls">
+            <button id="rotation-button" type="button">Остановить вращение</button>
+        </div>
+        <p id="status" role="status">Загружаю модель…</p>
+    </main>
+
+    <script>
+        const model = document.querySelector("#fish-model");
+        const rotationButton = document.querySelector("#rotation-button");
+        const status = document.querySelector("#status");
+
+        model.addEventListener("load", () => {
+            status.textContent = "Модель загружена. Попробуй вращать и приближать её.";
+        });
+
+        model.addEventListener("error", () => {
+            status.textContent = "Не удалось загрузить модель. Проверь путь к whale_shark_export.glb и подключение к интернету.";
+        });
+
+        rotationButton.addEventListener("click", () => {
+            const wasRotating = model.hasAttribute("auto-rotate");
+            model.toggleAttribute("auto-rotate");
+            rotationButton.textContent = wasRotating ? "Включить вращение" : "Остановить вращение";
+        });
+    </script>
+</body>
+</html>

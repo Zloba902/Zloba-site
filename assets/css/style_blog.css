@@ -23,7 +23,7 @@ body {
   left: 0;
   top: 0;
   width: 100%;
-  opacity: 0.1;
+  opacity: 0.5;
   animation: scan-line 7s  ease-in-out infinite;
   z-index: 100;
 }
@@ -47,7 +47,7 @@ body {
   background-color: #9107fb;
   left: 0;
   top: 0;
-  opacity: 0.04;
+  opacity: 0.6;
   animation: scan-line1 11s  linear infinite;
 }
 

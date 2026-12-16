@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Three.js</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+    }
+  </style>
+  <script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<style>
+  body {
+    margin: 0;
+    overflow: hidden;
+  }
+
+  canvas {
+    display: block;
+  }
+</style>
+
+<script type="module">
+  import * as THREE from "three";
+  import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color("#123b5a");
+
+  const camera = new THREE.PerspectiveCamera(
+    50, window.innerWidth / window.innerHeight, 0.1, 1000
+  );
+  camera.position.set(0, 0, 10);
+ // camera.rotation.set(10/2)
+
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  document.body.appendChild(renderer.domElement);
+
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x34506b, 2));
+
+  const light = new THREE.DirectionalLight(0xffffff, 2);
+  light.position.set(3, 3, 3);
+  scene.add(light);
+
+
+  let target;
+  let fish;
+
+  const bounds = {
+    xMin: -10, xMax: 10,
+    yMin: -10, yMax: 10,
+    zMin: -2, zMax: 15
+  };
+
+  function randomPoint() {
+    return new THREE.Vector3(
+      THREE.MathUtils.randFloat(bounds.xMin, bounds.xMax),
+      THREE.MathUtils.randFloat(bounds.yMin, bounds.yMax),
+      THREE.MathUtils.randFloat(bounds.zMin, bounds.zMax)
+    );
+  }
+
+
+    const geometry = new THREE.BoxGeometry(bounds.xMax, bounds.yMax, bounds.zMax);
+    const material = new THREE.MeshBasicMaterial({ color: 0x00ff88,   transparent: true, opacity: 0.2      });
+    const cube = new THREE.Mesh(geometry, material);
+    const cube1 = new THREE.Mesh(
+      new THREE.BoxGeometry(bounds.xMin, bounds.yMin, bounds.zMin ) ,
+      new THREE.MeshBasicMaterial({ color: "red",   transparent: true, opacity: 0.9      })
+    )
+    scene.add(cube);
+    scene.add(cube1);
+
+    
+
+  const loader = new GLTFLoader();
+  loader.load("/tests/whale_shark_export_1m.glb", (gltf) => {
+    fish = gltf.scene;
+    fish.rotation.y = 90;
+
+    
+    target = randomPoint()
+    console.log(target)
+    scene.add(gltf.scene);
+  });
+
+
+
+  const clock = new THREE.Clock();
+
+
+
+  function animate() {
+
+
+    const dt = Math.min(clock.getDelta(), 0.05);
+    requestAnimationFrame(animate);
+    renderer.render(scene, camera);
+    if (fish) {
+      const direction = target.clone().sub(fish.position)
+      if(direction.length()<0.15){
+        target = randomPoint();
+      } else {
+        direction.normalize();
+        fish.position.addScaledVector(direction, 0.3 * dt)
+        
+        fish.lookAt(target); // поворачивается к цели
+       // camera.lookAt(fish.position);
+      }
+
+     // fish.position.x = (performance.now() * 0.001) * 1.5
+      
+    }
+  }
+  animate();
+
+  window.addEventListener("resize", () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    console.log()
+  });
+</script>
+
+<body>
+
+</body>
+
+</html>
