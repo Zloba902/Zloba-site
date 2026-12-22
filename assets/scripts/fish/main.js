@@ -2,19 +2,28 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
+import { FISH } from "./fish_data.js";
+
 const scene = new THREE.Scene();
 //scene.background = new THREE.Color("#5d97c4");
 
 const camera = new THREE.PerspectiveCamera(
     50, window.innerWidth / window.innerHeight, 0.1, 1000
 );
-camera.position.set(0, 0, 10);
+camera.position.set(0, 0, 9);
 
-const canvas = document.querySelector("canvas");
-const renderer = new THREE.WebGLRenderer({ canvas,alpha:true, antialias: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+const raycater = new THREE.Raycaster();
+const point = new THREE.Vector2();
+
+const canvas = document.querySelector('canvas');
+
+
+
+
+
+const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.setSize(window.innerWidth, window.innerHeight);
-
 
 scene.add(new THREE.HemisphereLight(0xffffff, 0x34506b, 2));
 
@@ -23,13 +32,11 @@ light.position.set(3, 3, 3);
 scene.add(light);
 
 
-let target;
-let fish;
 
 const bounds = {
-    xMin: -4, xMax: 4,
-    yMin: -4, yMax: 4,
-    zMin: -2, zMax: 4 
+    xMin: -6.5, xMax: 6.5,
+    yMin: -8, yMax: 3.5,
+    zMin: -1, zMax: 2
 };
 
 function randomPoint() {
@@ -41,24 +48,136 @@ function randomPoint() {
 }
 
 
-const geometry = new THREE.BoxGeometry(bounds.xMax - bounds.xMin, bounds.yMax - bounds.yMin , bounds.zMax - bounds.zMin);
-const material = new THREE.MeshBasicMaterial({ color: 0x00ff88, transparent: true, opacity: 0.2 });
-const cube = new THREE.Mesh(geometry, material);
-//scene.add(cube);
-
+const box = new THREE.Box3(
+    new THREE.Vector3(bounds.xMin, bounds.yMin, bounds.zMin),
+    new THREE.Vector3(bounds.xMax, bounds.yMax, bounds.zMax)
+);
+scene.add(new THREE.Box3Helper(box, 0xffff00));
 
 
 const loader = new GLTFLoader();
-loader.load("/shrines/fish-shrine/models/whale_shark_export_1m.glb", (gltf) => {
-    fish = gltf.scene;
-    //fish.rotation.y = 90;
 
 
-    target = randomPoint()
-    console.log(target)
-    scene.add(gltf.scene);
+const templates = {};
+const fishes = [];
+const fishObj = [];
+
+
+
+
+for (const species of FISH) {
+    loader.load(species.model, (gltf) => {
+        templates[species.id] = gltf.scene;
+
+        const count = species.count;
+        for (let i = 0; i < count; i++) {
+            loadModel(species, gltf.scene)
+
+        }
+    });
+}
+
+
+function loadModel(species, template) {
+    const obj = template.clone(true);
+    obj.scale.setScalar(species.scale);
+    obj.position.copy(randomPoint());
+    obj.userData.fishId = species.id;
+    scene.add(obj);
+
+    fishes.push({
+
+        obj,
+        target: randomPoint(),
+        speed: species.speed
+    })
+
+    fishObj.push(obj)
+
+}
+
+const panel = document.getElementById('box-info')
+const header = document.getElementById('name')
+const text = document.getElementById('text')
+let selectedFish = null
+let selectVector = new THREE.Vector3()
+
+canvas.addEventListener('pointerdown', (event) => {
+
+    let fishId
+
+
+
+    console.log(event.clientX, event.clientY)
+
+    let normalX = event.clientX / window.innerWidth * 2 - 1
+    let normalY = -(event.clientY / window.innerHeight * 2 - 1)
+
+    point.x = normalX
+    point.y = normalY
+    raycater.setFromCamera(point, camera)
+
+    //  const fishMeshes = fishes.map(fish => fish.obg)
+
+    const hits = raycater.intersectObjects(fishObj, true)
+    //console.log(hits)
+
+    if (hits.length === 0) {
+        panel.classList.add('hide')
+        selectedFish = null
+        return
+    }
+
+    let current = hits[0].object
+
+    while (current.parent && !current.userData.fishId) {
+        current = current.parent;
+    } if (current.userData.fishId) {
+        selectedFish = current
+        fishId = current.userData.fishId
+
+       //console.log(current)
+        
+        
+
+        panel.classList.remove('hide')
+
+        
+        
+        let left = panel.offsetWidth;
+        let top = panel.offsetHeight;
+
+        let x = event.clientX + 24;   
+        let y = event.clientY - top - 24;
+
+         x = Math.max(12, Math.min(x, window.innerWidth - left - 12));
+         y = Math.max(12, Math.min(y, window.innerHeight - top - 12));
+        
+        console.log(x, y)
+        
+        panel.style.left = x + "px"
+        panel.style.top = y + "px"
+
+
+        const fishdata = FISH.find((item) => item.id == fishId)
+
+        header.textContent = fishdata.name
+        text.innerHTML = fishdata.text
+    }
+})
+
+
+
+
+
+window.addEventListener('scroll', () => {
+    const dno = document.documentElement.scrollHeight - window.innerHeight
+    let progressY = THREE.MathUtils.clamp(window.scrollY / dno, 0, 1)
+
+    camera.position.y = progressY * (bounds.yMin +4.2)
+
+   // console.log(progressY, camera.position.y)
 });
-
 
 
 const clock = new THREE.Clock();
@@ -67,25 +186,42 @@ const clock = new THREE.Clock();
 
 function animate() {
 
-
     const dt = Math.min(clock.getDelta(), 0.05);
     requestAnimationFrame(animate);
-    renderer.render(scene, camera);
-    if (fish) {
-        const direction = target.clone().sub(fish.position)
-        if (direction.length() < 0.15) {
-            target = randomPoint();
-        } else {
-            direction.normalize();
-            fish.position.addScaledVector(direction, 0.5 * dt)
 
-            fish.lookAt(target); // поворачивается к цели
-            // camera.lookAt(fish.position);
+
+    for (const f of fishes) {
+        const dir = f.target.clone().sub(f.obj.position)
+        if (dir.length() < 0.15) {
+            f.target = randomPoint();
+        } else {
+            dir.normalize();
+            f.obj.position.addScaledVector(dir, f.speed * dt)
+            // gabr.setFromObject(f)
+
+            f.obj.lookAt(f.target); // поворачивается к цели
+            //camera.lookAt(fish.position);
         }
 
         // fish.position.x = (performance.now() * 0.001) * 1.5
 
     }
+
+    if (selectedFish) {
+    selectVector.copy(selectedFish.position)
+    camera.updateMatrixWorld()
+    selectVector.project(camera)
+    
+    
+
+    let px = (selectVector.x * 0.5 + 0.5) * window.innerWidth
+    let py = (-selectVector.y * 0.5 + 0.5) * window.innerHeight
+
+  
+    }
+
+    renderer.render(scene, camera);
+
 }
 animate();
 
@@ -93,5 +229,5 @@ window.addEventListener("resize", () => {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
-    console.log()
+  //  console.log()
 });

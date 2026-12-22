@@ -18,6 +18,8 @@ let AllpostsArray = [
   { file: "posts/2026-09-23-Towers.html", type: "post" },
 
 
+
+  { file: "posts/2026-12-21-Dream-4.html", type: "dream" },
   { file: "posts/2026-12-10-Dream-3.html", type: "dream" },
   { file: "posts/9999-99-99-Dream-2.html", type: "dream" },
   { file: "posts/2026-10-26-Dream.html", type: "dream" },
@@ -124,3 +126,27 @@ function formatPostData(){
 document.addEventListener('DOMContentLoaded', formatPostData);
 
 
+// метки 
+
+   var elements = document.querySelectorAll('em')
+    let txt
+
+    elements.forEach(el => {
+      txt = el.textContent.split('');
+      el.textContent = ''
+
+      for (var i = 0; i < txt.length; i++) {
+
+        console.log(txt[i])
+        if (txt[i] == ' ') {
+          var space = document.createTextNode(' ')
+          el.appendChild(space)
+        } else {
+          var span = document.createElement('span')
+          span.textContent = txt[i];
+          span.style.animationDelay = `${Math.random() * 0.50}s`;
+          el.appendChild(span)
+        }
+
+      }
+    });
