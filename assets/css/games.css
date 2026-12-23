@@ -88,6 +88,24 @@
   object-fit: cover;
 }
 
+h1{
+  text-align: center;
+  font-size: 30px;
+}
+
+body{
+
+}
+
+.main-box {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  max-width: 100vh;
+  margin: auto;
+
+}
+
 /*обзоры*/
 
 /*White cnkucle*/
@@ -118,6 +136,8 @@ body.white-knucle .box-rows {
   }
 
 }
+
+
 
 body.white-knucle mark {
   background-color: transparent;
@@ -296,3 +316,49 @@ body.alice-madnes .main-box{
     }
   }
 }
+
+/* Alina-of-the-arena */
+
+body.alina-of-the-arena {
+  font-size: 20px;
+  font-family: pixel;
+  border: 5px solid;
+  border-color: #ba39ff;
+  outline-offset: -10px;
+
+  hgroup{
+  height: 300px;
+  width: 100%;
+  background-image: url(/games/game-icon/alina-0f-he-arena-poster);
+  background-position: center;
+  background-size: cover;
+  }
+
+  h1 {color: #ec7fff;}
+
+  h2{
+  font-size: 35px;
+  margin: 10px 0px;
+
+  &::before {
+    content: ">";
+    opacity: 0.5;
+  }
+
+  &::after {
+    content: "_";
+    animation: blink 1s steps(1) infinite;
+  }
+}
+}
+
+body.alina-of-the-arena .box-rows {
+  align-items: center;
+  margin: 0 auto;
+}
+
+body.alina-of-the-arena .main-box{
+  
+
+}
+

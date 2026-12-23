@@ -62,3 +62,29 @@ animate();
 setInterval(create_spak, 100);
 
 
+const fullscreenBtn = document.getElementById('fullscreen-btn');
+let isFrameFullscreen = false;
+
+if (fullscreenBtn && window.self !== window.top) {
+    fullscreenBtn.hidden = false;
+
+    fullscreenBtn.addEventListener('click', () => {
+        isFrameFullscreen = !isFrameFullscreen;
+        fullscreenBtn.textContent = isFrameFullscreen ? 'Свернуть' : 'Развернуть';
+        window.top.postMessage(
+            { type: 'frame-fullscreen', open: isFrameFullscreen },
+            window.location.origin
+        );
+    });
+
+    window.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && isFrameFullscreen) {
+            isFrameFullscreen = false;
+            fullscreenBtn.textContent = 'Развернуть';
+            window.top.postMessage(
+                { type: 'frame-fullscreen', open: false },
+                window.location.origin
+            );
+        }
+    });
+}

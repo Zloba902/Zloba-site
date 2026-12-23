@@ -88,10 +88,25 @@ body::after {
   font-size: 100px;
 }
 
-iframe {
+#main-frame {
   width: 100%;
   border: 2px #b110f7a8 solid;
 
+}
+
+#main-frame.frame-fullscreen {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  border: none;
+  background: #000;
+  z-index: 9999;
+}
+
+body.frame-fullscreen-open {
+  overflow: hidden;
 }
 
 ::-webkit-scrollbar {

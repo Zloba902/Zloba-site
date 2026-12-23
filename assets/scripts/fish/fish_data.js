@@ -36,7 +36,7 @@ export const FISH = [
 
     {
         id: 'nurse_shark',
-        name: 'nurse_shark',
+        name: `Акула мед-сестра`,
         text: 'text text text text',
         model: '/shrines/fish-shrine/models/nurce_shark_eport1mglb.glb',
         scale: 1,

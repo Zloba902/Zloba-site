@@ -52,7 +52,7 @@ const box = new THREE.Box3(
     new THREE.Vector3(bounds.xMin, bounds.yMin, bounds.zMin),
     new THREE.Vector3(bounds.xMax, bounds.yMax, bounds.zMax)
 );
-scene.add(new THREE.Box3Helper(box, 0xffff00));
+//scene.add(new THREE.Box3Helper(box, 0xffff00));
 
 
 const loader = new GLTFLoader();
@@ -170,14 +170,45 @@ canvas.addEventListener('pointerdown', (event) => {
 
 
 
-window.addEventListener('scroll', () => {
+function updateCameraByScroll() {
     const dno = document.documentElement.scrollHeight - window.innerHeight
-    let progressY = THREE.MathUtils.clamp(window.scrollY / dno, 0, 1)
+    const progressY = dno > 0
+        ? THREE.MathUtils.clamp(window.scrollY / dno, 0, 1)
+        : 0
 
-    camera.position.y = progressY * (bounds.yMin +4.2)
+    camera.position.y = progressY * (bounds.yMin + 4.2)
+}
 
-   // console.log(progressY, camera.position.y)
-});
+window.addEventListener('scroll', updateCameraByScroll);
+updateCameraByScroll();
+
+// Кнопка разворачивания страницы, когда она открыта внутри iframe сайта
+const fullscreenBtn = document.getElementById('fullscreen-btn');
+let isFrameFullscreen = false;
+
+if (fullscreenBtn && window.self !== window.top) {
+    fullscreenBtn.hidden = false;
+
+    fullscreenBtn.addEventListener('click', () => {
+        isFrameFullscreen = !isFrameFullscreen;
+        fullscreenBtn.textContent = isFrameFullscreen ? 'Свернуть' : 'Развернуть';
+        window.top.postMessage(
+            { type: 'frame-fullscreen', open: isFrameFullscreen },
+            window.location.origin
+        );
+    });
+
+    window.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && isFrameFullscreen) {
+            isFrameFullscreen = false;
+            fullscreenBtn.textContent = 'Развернуть';
+            window.top.postMessage(
+                { type: 'frame-fullscreen', open: false },
+                window.location.origin
+            );
+        }
+    });
+}
 
 
 const clock = new THREE.Clock();
@@ -228,6 +259,7 @@ animate();
 window.addEventListener("resize", () => {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
-  //  console.log()
+    updateCameraByScroll();
 });

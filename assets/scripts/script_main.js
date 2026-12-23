@@ -70,3 +70,30 @@ function dragMoveListener(event) {
 // this function is used later in the resizing and gesture demos
 window.dragMoveListener = dragMoveListener
 
+// Разворачивание центрального iframe на весь экран
+const mainFrame = document.getElementById("main-frame");
+
+function setFrameFullscreen(open) {
+  if (!mainFrame) return;
+  mainFrame.classList.toggle("frame-fullscreen", open);
+  document.body.classList.toggle("frame-fullscreen-open", open);
+}
+
+window.addEventListener("message", (event) => {
+  if (event.origin !== window.location.origin) return;
+  if (!mainFrame || event.source !== mainFrame.contentWindow) return;
+  const data = event.data || {};
+  if (data.type === "frame-fullscreen") {
+    setFrameFullscreen(Boolean(data.open));
+  }
+});
+
+if (mainFrame) {
+
+  mainFrame.addEventListener("load", () => setFrameFullscreen(false));
+}
+
+window.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") setFrameFullscreen(false);
+});
+

@@ -353,8 +353,8 @@ li:hover {
 
 
 body.fish {
-	background-color: #1A0E14;
-	background-image: url(/assets/image/water.png);
+	background-color: #0e111a;
+	background-image:  none;
 	line-height: 1.5;
 	min-height: 200vh; 
 	font-family: 'pixel';
@@ -364,8 +364,13 @@ body.fish {
 		margin: 0 auto;
 	}
 
+	h1{
+		color: #1307fb
+
+	}
+
 	p {
-		font-size: 10px;
+		font-size: 20px;
 		
 	}
 
@@ -379,15 +384,35 @@ body.fish {
 		display: block;
 	}
 	
+	.fullscreen-btn {
+		position: fixed;
+		top: 12px;
+		right: 12px;
+		z-index: 4;
+		padding: 8px 12px;
+		font-family: inherit;
+		font-size: 14px;
+		color: rgb(249, 248, 248);
+		background-color: #1f1a5f;
+		border: 1px rgb(50, 128, 205) solid;
+		border-radius: 8px;
+		cursor: pointer;
+	}
+
+	.fullscreen-btn[hidden] {
+		display: none;
+	}
+
 	.box-info{
 		position: fixed;
 		background-color:#1f1a5ff8;
-		max-width: 600px;
-		max-height: 500px; 
+		max-width: min(600px, calc(100vw - 24px));
+		max-height: min(500px, calc(100vh - 24px));
   		overflow-y: auto;	
 		border: 1px rgb(50, 128, 205) solid;
 		border-radius: 10px;
 		padding	: 12px;
+		box-sizing: border-box;
 		z-index: 1;
 
 		h1{
