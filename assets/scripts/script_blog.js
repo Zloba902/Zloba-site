@@ -6,6 +6,11 @@ let authorLink = "";
 
 
 let AllpostsArray = [
+
+
+ 
+
+  { file: "posts/2026-12-24-being-being-being.html", type: "post" },
   { file: "posts/2026-12-11-YouTube-and-a-bit-of-my-story.html", type: "post" },
   { file: "posts/2026-12-06-Fatigue-and-a-few-ideas.html", type: "post" },
   { file: "posts/2026-11-29-Break-for-games.html", type: "post" },

@@ -297,11 +297,19 @@ h2{
   
 }
 
-#container h1 {
-  padding: 10px;
+#container a {
+  color: #9107fb;
+  
+}
+
+#container mark {
+  color: #effb07;
+  background-color: rgba(0, 0, 51, 0);
 }
 
 #container h1 {
+  padding: 10px;
+
   &::before {
     content: ">";
     opacity: 0.5;
@@ -326,6 +334,21 @@ h2{
     animation: blink 1s steps(1) infinite;
   }
 }
+
+#container h3 {
+  border-top: 1px solid #af18e1;
+  
+  &::before {
+    content: "-/>";
+    opacity: 0.5;
+  }
+
+  &::after {
+    content: "_";
+    animation: blink 1s steps(1) infinite;
+  }
+}
+
 
 #container li {
   color: #cccccc;
@@ -415,4 +438,9 @@ em{
   75% {
     transform: translate(0px, 1px);
   }
+}
+
+i {
+
+  color: #7f7f7f7f;
 }

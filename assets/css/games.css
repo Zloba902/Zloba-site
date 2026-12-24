@@ -37,23 +37,43 @@
   flex-shrink: 0;
 }
 
-.tier-label.s,
-.tier-label.a,
-.tier-label.b {
+.tier-label
+ {
   color: #020202;
 }
 
 .tier-label.s {
-  background-color: #ba39ff;
+  background-color: #a600ff;
 }
 
 .tier-label.a {
-  background-color: #7f88ff;
+  background-color: #1909ffc1;
 }
 
 .tier-label.b {
-  background-color: #a8ff7f;
+  background-color: #fffb00ca;
 }
+
+.tier-label.c {
+  background-color: #83ff7f;
+}
+
+
+.tier-label.d {
+  background-color: #ffb300;
+}
+
+
+.tier-label.f {
+  background-color: #ff0202;
+}
+
+.tier-label.g {
+  background-color: #f6f6f67d;
+}
+
+
+
 
 /*тирлист*/
 
