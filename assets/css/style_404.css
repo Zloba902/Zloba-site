@@ -1,0 +1,19 @@
+body {
+  background-color: rgb(87, 87, 87);   
+
+margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center; /* по горизонтали */
+  align-items: center;     /* по вертикали */
+
+  color: rgb(249, 248, 248);
+  background-image: url('/assets/image/kray_mira.jpg');
+  font-family: 'Alagard-12';
+}
+
+.message-box{
+    font-size: 24px;
+}
+
+

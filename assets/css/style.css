@@ -1,7 +1,6 @@
 body {
   background-color: rgb(23, 23, 23);
   color: rgb(249, 248, 248);
-  background-image: url('/assets/image/purplerosesblkbg.gif');
  
   font-family: 'Alagard-12';
  
@@ -28,8 +27,9 @@ body::before {
   content: "";
   position: fixed;
   inset: 0;
-  background: url("/assets/image/purplerosesblkbg.gif") repeat;
-  filter: grayscale(1) brightness(0.7);
+  background: url("/assets/image/13.jpg") repeat;
+  filter: grayscale(1) brightness(0.4);
+  background-size: cover;
   opacity: 1;
   pointer-events: none;
   z-index: -1;

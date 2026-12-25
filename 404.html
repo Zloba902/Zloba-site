@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="icon" href="/assets/image/logo.jpg" type="image/jpeg">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="/assets/css/style_404.css">
+    <meta charset="UTF-8">
+</head>
+
+
+<body>
+    <div id=main-box>
+
+        <div class="message-box">
+            <p id="stop-lines">Здесь ничего нет</p>
+
+        </div>
+
+
+
+</body>
+
+<script>
+
+    var i = 0;
+    var txt = "";
+    var speed = 25;
+
+    async function typeWriter() {
+        document.getElementById("stop-lines").textContent = "";
+       
+        txt = 'Здесь ничего нет';
+        write();
+    };
+
+
+    function write() {
+        if (i < txt.length) {
+            document.getElementById("stop-lines").textContent += txt.charAt(i);
+            i++;
+            setTimeout(write, 50);
+        } else {
+            i = 0;
+        }
+    }
+    setInterval(typeWriter, 300000);
+    typeWriter();
+</script>
+
+
+
+</html>
