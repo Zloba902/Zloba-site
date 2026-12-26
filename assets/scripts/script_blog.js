@@ -11,7 +11,7 @@ let AllpostsArray = [
  
 
   { file: "posts/2026-12-24-being-being-being.html", type: "post" },
-  { file: "posts/2026-12-11-YouTube-and-a-bit-of-my-story.html", type: "post" },
+  { file: "posts/2026-12-11-YouTube-and-a-bit-of-my-story-1.html", type: "post" },
   { file: "posts/2026-12-06-Fatigue-and-a-few-ideas.html", type: "post" },
   { file: "posts/2026-11-29-Break-for-games.html", type: "post" },
   { file: "posts/2026-11-19-Sudden-Appearance.html", type: "post" },
@@ -33,13 +33,7 @@ let AllpostsArray = [
 
 
 
-let url = window.location.pathname;
 const postDateFormat = /\d{4}\-\d{2}\-\d{2}\-/;
-
-let relativePath = ".";
-if (url.includes("posts/")) {
-  relativePath = "..";
-}
 
 function formatPostLink(post) {
   const match = post.file.match(/^posts\/(\d{4}-\d{2}-\d{2})-(.+)\.html$/);
@@ -53,7 +47,7 @@ function formatPostLink(post) {
   }
 
   const label = date ? `${date} » ${title}` : title;
-  return `<li class="sound-link"><a href="${relativePath}/${post.file}">${label}</a></li>`;
+  return `<li class="sound-link"><a href="/${post.file}">${label}</a></li>`;
 }
 
 function renderPostsList(posts, containerId, heading) {

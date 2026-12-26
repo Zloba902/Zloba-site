@@ -1,0 +1,23 @@
+
+
+body{
+
+    font-family: 'pixel';
+    font-size: 20px;
+}
+
+a {
+  color: #b9a9a9;
+  /* Изменяет цвет ссылки */
+  text-decoration: none;
+
+    &:hover{
+        color: rgb(166, 0, 255) ;
+    }
+
+}
+
+li{
+    
+    list-style-type: "-";
+}

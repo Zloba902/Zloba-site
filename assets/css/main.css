@@ -17,21 +17,21 @@ body {
 
 @font-face {
   font-family: 'Alagard-12';
-  src: url('../fonts/alagard-12px-unicode.woff2') format('woff2');
+  src: url('/assets/fonts/alagard-12px-unicode.woff2') format('woff2');
   font-weight: 600;
   font-style: normal;
 }
 
 @font-face {
   font-family: 'Minster4';
-  src: url('../fonts/minster4.woff2') format('woff2');
+  src: url('/assets/fonts/minster4.woff2') format('woff2');
   font-weight: 800;
   font-style: normal;
 }
 
 @font-face {
   font-family: 'pixel';
-  src: url('../fonts/DOSFont.woff2') format('woff2');
+  src: url('/assets/fonts/DOSFont.woff2') format('woff2');
   font-weight: 100;
   font-style: normal;
 }

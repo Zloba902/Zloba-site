@@ -2,7 +2,7 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
-import { FISH } from "./fish_data.js";
+import { FISH } from "/assets/scripts/fish/fish_data.js";
 
 const scene = new THREE.Scene();
 //scene.background = new THREE.Color("#5d97c4");

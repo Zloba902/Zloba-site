@@ -1,6 +1,7 @@
 body {
   background-color: rgb(23, 23, 23);
   color: rgb(249, 248, 248);
+  
  
   font-family: 'Alagard-12';
  
@@ -90,7 +91,7 @@ body::after {
 
 #main-frame {
   width: 100%;
-  border: 2px #b110f7a8 solid;
+  border: 3px #f9f8f9 double;
 
 }
 
@@ -115,23 +116,17 @@ body.frame-fullscreen-open {
 }
 
 #box-right {
+  width: 20%;
   display: flex;
   flex-direction: column;
   border: 1px solid;
-  border: 2px #b110f7a8 solid;
+  border: 3px #f9f8f9 double;
 }
 
 
 
 
-#nav-title {
-  font-family: Minster4;
-  font-size: 35px;
-  backdrop-filter: blur(10px);
-  background: rgba(0, 0, 0, 0.087);
-  width: 100%;
 
-}
 
 
 .winamp-container {
@@ -151,12 +146,31 @@ body.frame-fullscreen-open {
 }
 
 
+#nav-title {
+  font-size: 10px;
+  
+  
+  color: #000;
+  border: 1px dashed;
+  backdrop-filter: blur(10px);
+  background: rgb(255, 255, 255);
+
+  padding: 10px;
+  margin: 2px;
+  h2{
+
+    margin: 0px;
+  }
+}
+
 
 #navigation {
+  display: flex;
+  flex-direction: column;
   position: relative;
   text-align: center;
-  width: 17%;
-  border: 2px #b110f7a8 solid;
+  padding: 2px;
+
   max-height: 700px;
   overflow: hidden;
   overflow-y: auto;  
@@ -169,12 +183,18 @@ body.frame-fullscreen-open {
  }
 }
 
+#wrap-naw{
+  display: flex;
+  flex-direction: column;
+  max-width: 18%;
+  border: 3px #f9f8f9 double;
+}
 
 
 
 ul {
   text-align: center;
-  list-style-image: url('../image/i-11.gif');
+  list-style-image: url('/assets/image/i-11.gif');
 
   list-style-position: inside;
 
@@ -196,9 +216,10 @@ nav a {
   display: flex;
   align-items: center;
 
-  margin: 2px 2px 2px 2px;
-  padding: 3px 3px 3px 3px;
-  border-bottom: 4px;
+  margin: 1px;
+  padding: 5px;
+  border-bottom: #959595 1px solid;
+
   backdrop-filter: blur(10px);
 
   background: rgba(0, 0, 0, 0.087);

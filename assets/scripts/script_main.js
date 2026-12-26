@@ -5,7 +5,7 @@ var speed = 50;
 
 async function typeWriter() {
   document.getElementById("daily-lines").textContent = "";
-  const response = await fetch('slova.json');
+  const response = await fetch('/slova.json');
   const data = await response.json();
 
   const randomIndex = Math.floor(Math.random() * data.length);

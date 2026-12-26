@@ -25,6 +25,10 @@ const webamp = new Webamp({
         },
     }, 
 
+     initialSkin: {
+        url: "https://file.garden/atWE_KEZunvJtot9/Purple_Glow_v.2.wsz",
+    },
+
      
     initialTracks: [
         {
